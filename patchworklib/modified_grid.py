@@ -5,16 +5,16 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib import gridspec
 from itertools import product
-from distutils.version import LooseVersion, StrictVersion
+from packaging.version import Version
 
 import seaborn 
 from inspect import signature
 from seaborn.axisgrid import FacetGrid, JointGrid, PairGrid, Grid 
 import seaborn.matrix as sm
 from seaborn.matrix import ClusterGrid
-if (seaborn.__version__) >= StrictVersion("0.13"):  
+if Version(seaborn.__version__) >= Version("0.13"):
     from seaborn._base import VectorPlotter, categorical_order
-elif (seaborn.__version__) >= StrictVersion("0.12"):  
+elif Version(seaborn.__version__) >= Version("0.12"):
     from seaborn._oldcore import VectorPlotter, variable_type, categorical_order
 else:
     from seaborn._core import VectorPlotter, variable_type, categorical_order
